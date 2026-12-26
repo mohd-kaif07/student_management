@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "RES-.#####",
+ "creation": "2026-11-21 16:35:51.251580",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "student",
+  "exam",
+  "exam_registration",
+  "result_date",
+  "result_status",
+  "total_marks",
+  "obtained_marks",
+  "percentage",
+  "column_break_jtld",
+  "grade",
+  "remarks",
+  "subject_marks",
+  "overall_result"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exam",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Exam",
+   "options": "Exam",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exam_registration",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Exam registration",
+   "options": "Exam Registration",
+   "reqd": 1
+  },
+  {
+   "fieldname": "result_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Result date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "result_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Result status",
+   "options": "\nDraft\nUnder Review\nApproved\nPublished",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_marks",
+   "fieldtype": "Float",
+   "label": "Total marks",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_jtld",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "obtained_marks",
+   "fieldtype": "Float",
+   "label": "Obtained marks"
+  },
+  {
+   "fieldname": "percentage",
+   "fieldtype": "Percent",
+   "label": "Percentage"
+  },
+  {
+   "fieldname": "grade",
+   "fieldtype": "Data",
+   "label": "Grade"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "subject_marks",
+   "fieldtype": "Table",
+   "label": "Subject marks",
+   "options": "Result Subject"
+  },
+  {
+   "fieldname": "overall_result",
+   "fieldtype": "Data",
+   "label": "Overall result",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-22 20:57:33.954926",
+ "modified_by": "Administrator",
+ "module": "Student Management",
+ "name": "Student Result",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student",
+ "track_changes": 1
+}

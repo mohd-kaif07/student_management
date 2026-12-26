@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "EXM-.#####",
+ "creation": "2026-11-21 16:08:46.225120",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "exam_name",
+  "exam_code",
+  "academic_year",
+  "exame_type",
+  "start_date",
+  "column_break_hdvl",
+  "end_date",
+  "exam_status",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "academic_year",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Academic year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exame_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Exame type",
+   "options": "\nUnit Test\nMid Term\nFinal Exam\nPractical\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_hdvl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exam_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Exam status",
+   "options": "\nDraft\nScheduled\nOngoing\nCompleted\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "exam_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Exam name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exam_code",
+   "fieldtype": "Data",
+   "label": "Exam code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start date",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-21 22:08:13.744861",
+ "modified_by": "Administrator",
+ "module": "Student Management",
+ "name": "Exam",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "exam_name"
+}

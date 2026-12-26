@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate Verification</title>
+</head>
+<body>
+
+    <div class="verification-container">
+
+        {% if verified %}
+
+            <h1 style="color: green;">Certificate Verified</h1>
+
+            <p>{{ verification_message }}</p>
+
+            <h3>Certificate Details</h3>
+
+            <p><strong>Certificate Number:</strong> {{ certificate.certificate_number }}</p>
+            <p><strong>Student:</strong> {{ certificate.student }}</p>
+            <p><strong>Course:</strong> {{ certificate.course }}</p>
+            <p><strong>Issue Date:</strong> {{ certificate.issue_date }}</p>
+            <p><strong>Status:</strong> {{ certificate.certificate_status }}</p>
+
+        {% else %}
+
+            <h1 style="color: red;">Certificate Verification Failed</h1>
+
+            <p>{{ verification_message }}</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

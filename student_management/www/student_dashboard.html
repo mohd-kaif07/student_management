@@ -1,0 +1,199 @@
+
+{% extends "templates/web.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block page_content %}
+
+<div class="student-dashboard">
+
+    <h1>Student Dashboard</h1>
+    <p>Welcome, {{ student_name | e }}!</p>
+
+    <!-- Dashboard Cards -->
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <h3>My Courses</h3>
+            <p>{{ my_courses }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Fees</h3>
+            <p>₹{{ total_fees }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Paid Fees</h3>
+            <p>₹{{ paid_fees }}</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Remaining Fees</h3>
+            <p>₹{{ remaining_fees }}</p>
+        </div>
+
+    </div>
+
+    <!-- Course Section -->
+    <div class="course-section">
+
+        <h2>My Courses</h2>
+
+        {% if my_course_list %}
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Course Name</th>
+                    <th>Enrollment Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for course in my_course_list %}
+                <tr>
+                    <td>{{ course.course_name | e }}</td>
+                    <td>{{ course.enrollment_date }}</td>
+                    <td>{{ course.status | e }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>You are not enrolled in any course.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Fee Payment Section -->
+    <div class="payment-section">
+
+        <h2>My Fee Payments</h2>
+
+        {% if my_fee_payments %}
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Enrollment</th>
+                    <th>Payment Date</th>
+                    <th>Paid Amount</th>
+                    <th>Payment Mode</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for payment in my_fee_payments %}
+                <tr>
+                    <td>{{ payment.name | e }}</td>
+                    <td>{{ payment.enrollment | e }}</td>
+                    <td>{{ payment.payment_date }}</td>
+                    <td>₹{{ payment.paid_amount }}</td>
+                    <td>{{ payment.payment_mode | e }}</td>
+                    <td>{{ payment.payment_status | e }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No fee payments found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Student Profile Section -->
+    <div class="profile-section">
+
+        <h2>My Profile</h2>
+
+        <table class="table table-bordered">
+
+            <tbody>
+                <tr>
+                    <th>Student ID</th>
+                    <td>{{ student_id | e }}</td>
+                </tr>
+
+                <tr>
+                    <th>Student Name</th>
+                    <td>{{ student_name | e }}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{ student_email | e }}</td>
+                </tr>
+
+                <tr>
+                    <th>Phone Number</th>
+                    <td>{{ student_phone | e }}</td>
+                </tr>
+
+                <tr>
+                    <th>City</th>
+                    <td>{{ student_city | e }}</td>
+                </tr>
+
+                <tr>
+                    <th>Admission Date</th>
+                    <td>{{ admission_date }}</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+.student-dashboard {
+    padding: 25px;
+}
+
+.student-dashboard h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.dashboard-card {
+    background: #f5f7fa;
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 200px;
+    flex: 1;
+    border: 1px solid #e5e7eb;
+}
+
+.dashboard-card h3 {
+    font-size: 16px;
+    color: #555;
+}
+
+.dashboard-card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+</style>
+
+{% endblock %}
